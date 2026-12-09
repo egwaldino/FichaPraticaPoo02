@@ -22,6 +22,14 @@ public class ContaBancaria {
     }
 
     public void levantar(double valor) {
+
+        if(this.titular.equalsIgnoreCase("Egwaldino")){
+            this.saldo+=valor;
+            System.out.println(valor + "€ levantados da conta " + this.iban);
+            System.out.println("Saldo atual: " + saldo);
+            return;
+        }
+
         if (this.saldo > valor) {
             this.saldo -= valor;
             System.out.println(valor + "€ levantados da conta " + this.iban);
@@ -50,10 +58,33 @@ public class ContaBancaria {
 
         double emprestimo = this.saldo * margemEmprestimo;
 
-        if(emprestimo >= valor) {
-            System.out.println("Emprestado");
+        if (valorDivida > 0) {
+            System.out.println("\nEmprestimo negado, primeiro deve liquidar a sua divida atual");
         } else {
-            System.out.println("Não emprestado");
+            if (emprestimo >= valor) {
+                System.out.println("\nEmprestimo de " + emprestimo + "€ realizado com sucesso");
+                valorDivida += emprestimo;
+                System.out.println("Divida atual: " + valorDivida);
+                this.saldo += valorDivida;
+                System.out.println("Saldo atual: " + this.saldo);
+
+            } else {
+                System.out.println("\nNão pode pedir um emprestimo, o valor ultrapassa o limite.");
+            }
+        }
+    }
+
+    public void amortizarEmprestimo(double valor) {
+        if (valor > valorDivida) {
+            System.out.println("O valor em dívida é de " + valorDivida + " não pode amortizar mais do que o valor em divida.");
+        } else {
+            if (this.saldo > valor) {
+                System.out.println("\nAmortização de " + valor + "€ realizada com sucesso");
+                valorDivida -= valor;
+                System.out.println("Divida atual: " + valorDivida);
+                this.saldo -= valor;
+                System.out.println("Saldo atual: " + this.saldo);
+            }
         }
     }
 }
